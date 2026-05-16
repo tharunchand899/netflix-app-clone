@@ -1,0 +1,124 @@
+.footer-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 5%;
+  background-color: transparent;
+  width: 100%;
+}
+
+.footer-content-wrapper {
+  max-width: 1000px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.icons-container {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.footer-icon-link {
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.footer-icon {
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.footer-icon:hover {
+  color: #e50914;
+}
+
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+@media screen and (min-width: 768px) {
+  .footer-links-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.footer-links-column {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-links-column li a {
+  color: #737373;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.footer-links-column li a:hover {
+  color: #b3b3b3;
+}
+
+.language-selector-container {
+  margin-bottom: 20px;
+}
+
+.language-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #737373;
+  border-radius: 4px;
+  padding: 5px 10px;
+  background-color: transparent;
+}
+
+.globe-icon {
+  color: #ffffff;
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.language-dropdown {
+  background-color: transparent;
+  color: #ffffff;
+  border: none;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 15px;
+}
+
+.language-dropdown option {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+.footer-country {
+  color: #737373;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.footer-disclaimer {
+  color: #737373;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}

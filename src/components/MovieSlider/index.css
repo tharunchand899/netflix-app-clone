@@ -1,0 +1,16 @@
+.slider-container {
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  color: #ffffff !important;
+}
+
+@media screen and (max-width: 768px) {
+  .slick-prev:before,
+  .slick-next:before {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+.empty-search-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.empty-search-image {
+  width: 300px;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+.empty-search-text {
+  color: #ffffff;
+  font-size: 16px;
+  max-width: 400px;
+}
