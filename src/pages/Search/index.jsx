@@ -5,7 +5,7 @@ import LoaderView from '../../components/LoaderView';
 import FailureView from '../../components/FailureView';
 import EmptySearchView from '../../components/EmptySearchView';
 import MovieCard from '../../components/MovieCard';
-import { apiStatusConstants } from '../../utils/constants';
+import { apiStatusConstants, formatMovieData } from '../../utils/constants';
 import { fetchData } from '../../services/api';
 import './index.css';
 
@@ -25,12 +25,7 @@ const Search = () => {
     const { data, error } = await fetchData(url);
     
     if (data && data.results) {
-      const formattedData = data.results.map(movie => ({
-        id: movie.id,
-        title: movie.title,
-        posterPath: movie.poster_path,
-        backdropPath: movie.backdrop_path,
-      }));
+      const formattedData = data.results.map(movie => formatMovieData(movie));
       setSearchResults(formattedData);
       setApiStatus(apiStatusConstants.success);
     } else {

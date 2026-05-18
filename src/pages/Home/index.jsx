@@ -4,7 +4,7 @@ import Footer from '../../components/Footer';
 import LoaderView from '../../components/LoaderView';
 import FailureView from '../../components/FailureView';
 import MovieSlider from '../../components/MovieSlider';
-import { apiStatusConstants } from '../../utils/constants';
+import { apiStatusConstants, formatMovieData } from '../../utils/constants';
 import { fetchData } from '../../services/api';
 import './index.css';
 
@@ -23,14 +23,9 @@ const Home = () => {
   }, []);
 
   const formatData = (data) => {
-    return data.map(movie => ({
-      id: movie.id,
-      title: movie.title,
-      posterPath: movie.poster_path,
-      backdropPath: movie.backdrop_path,
-      overview: movie.overview,
-    }));
+    return data.map(movie => formatMovieData(movie));
   };
+
 
   const getTrendingMovies = async () => {
     setTrendingStatus(apiStatusConstants.inProgress);

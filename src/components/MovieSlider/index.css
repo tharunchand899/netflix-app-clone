@@ -1,6 +1,18 @@
 .slider-container {
-  padding: 0;
-  margin-bottom: 20px;
+  padding: 10px 0;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.slick-list {
+  padding: 25px 0 !important;
+  margin: -25px 0 !important;
+  overflow: hidden !important;
+}
+
+.slick-slide {
+  padding: 0 10px;
+  transition: transform 0.3s ease;
 }
 
 .slick-prev:before,
@@ -13,4 +25,8 @@
   .slick-next:before {
     display: none;
   }
+  .slick-slide {
+    padding: 0 6px;
+  }
 }
+
