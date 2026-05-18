@@ -4,7 +4,7 @@ import Footer from '../../components/Footer';
 import LoaderView from '../../components/LoaderView';
 import FailureView from '../../components/FailureView';
 import MovieCard from '../../components/MovieCard';
-import { apiStatusConstants, formatMovieData } from '../../utils/constants';
+import { apiStatusConstants } from '../../utils/constants';
 import { fetchData } from '../../services/api';
 import './index.css';
 
@@ -22,7 +22,12 @@ const Popular = () => {
     const { data, error } = await fetchData(url);
     
     if (data && data.results) {
-      const formattedData = data.results.map(movie => formatMovieData(movie));
+      const formattedData = data.results.map(movie => ({
+        id: movie.id,
+        title: movie.title,
+        posterPath: movie.poster_path,
+        backdropPath: movie.backdrop_path,
+      }));
       setPopularMovies(formattedData);
       setApiStatus(apiStatusConstants.success);
     } else {

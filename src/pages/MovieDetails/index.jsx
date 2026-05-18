@@ -6,7 +6,7 @@ import Footer from '../../components/Footer';
 import LoaderView from '../../components/LoaderView';
 import FailureView from '../../components/FailureView';
 import MovieCard from '../../components/MovieCard';
-import { apiStatusConstants, formatMovieData } from '../../utils/constants';
+import { apiStatusConstants } from '../../utils/constants';
 import { fetchData } from '../../services/api';
 import './index.css';
 
@@ -46,7 +46,12 @@ const MovieDetails = () => {
           id: lang.id,
           englishName: lang.english_name,
         })),
-        similarMovies: data.movie_details.similar_movies.map(movie => formatMovieData(movie)),
+        similarMovies: data.movie_details.similar_movies.map(movie => ({
+          id: movie.id,
+          title: movie.title,
+          posterPath: movie.poster_path,
+          backdropPath: movie.backdrop_path,
+        })),
       };
       setMovieDetails(formattedData);
       setApiStatus(apiStatusConstants.success);
